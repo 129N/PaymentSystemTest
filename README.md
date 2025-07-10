@@ -1,37 +1,54 @@
 ﻿# PaymentSystemTest
 
 The Database Test system is on C#.
-# 勤務表と支払い管理ツール（C# WinForms）
+# 勤務表と支払い管理ツール（C# WinForms）/ PaymentSystemTest
 
-このアプリケーションは、勤務データを読み込んで編集し、支払い処理をサポートするための **C# WinForms** アプリケーションです。
-This application is a **C# WinForms** tool designed for managing work sheets and calculating payment based on logged work time.
+This is a **C# WinForms** application for managing work records and calculating payments based on a user-selected work list.
+これは、**C# WinForms** を用いた勤務記録・支払い計算のためのツールです。
 
 ## 主な機能/Features
 
-- 勤務表（Worksheet）の読み込みと編集 / Load and edit work sheets from external files
-- 編集内容を保存し、支払い処理へと連携 / Track and store edited data
-- 支払いの合計時間の計算と表示 / Calculate total payment time
-- 支払い画面への切り替え（Payment）/ Switch to a dedicated payment window after editing
+- `sheet.txt` から勤務表データを読み込む（セミコロン区切り）/ Load the worksheet data from sheet.txt
+- 勤務内容（作業名・所要時間・材料費）の確認・編集 / Display work name, required time, and material costs
+- チェックボックスによる作業選択と支払い対象の絞り込み / - Checkboxes to select tasks and narrow down payment targets
+- 選択された作業に基づく支払い額の合計計算（時間 + 材料費）/ Calculate total payment based on work selected (time + materials)
+- フォーム間の連携とイベント駆動によるデータ更新 / Collaboration between forms and event-driven data update
 
+
+---
 
 ## 使用技術 / Technologies Used
 
-- C# (.NET Framework)
-- WinForms UI Framework
-- File I/O for reading work data
-- Event handling and multi-form interaction
+- `C#` (.NET Framework)
+- `WinForms` UI Framework
+- ファイル入出力 / File I/O
+- カスタムイベント処理 / Event Handling
+- 複数フォーム間のデータ共有 / Data sharing between forms
 
+  
 ## 使い方 /  How to Use
 
-1. アプリを起動します。
-2. メニューから `Load Sheet` を選び、勤務表ファイルを読み込みます。
-3. `Worksheet` メニューが有効化され、勤務内容の編集が可能になります。
-4. 編集後に保存すると `Payment` メニューが有効化され、支払い画面で勤務時間の合計が確認できます。
+1. アプリを起動し、`Load Sheet` メニューから `sheet.txt` を選択  
+   Launch the app and choose `sheet.txt` from the `Load Sheet` menu.
 
-1. Launch the application.
-2. Select `Load Sheet` from the menu and choose a work file.
-3. The `Worksheet` menu becomes enabled — allowing you to edit records.
-4. After saving the edits, the `Payment` menu is enabled to review and calculate payment.
+2. 勤務表が読み込まれ、`Worksheet` メニューが有効になります  
+   The `Worksheet` menu becomes active after loading.
 
+3. 必要な作業にチェックを入れて `Save` をクリックすると、  
+   選択された作業のみが `Payment` に渡されます  
+   Select work items via checkboxes and click `Save` to continue.
 
+4. `Payment` 画面で合計支払い金額（材料費＋サービス料）を確認  
+   Confirm total payment cost in the `Payment` view.
+
+---
+
+## フォルダ構成 / Folder Structure
+
+- `Form1.cs`：メインメニューと画面遷移の管理 / main display, manages all functions.
+- `worksheet.cs`：勤務内容の表示・選択画面 / selection view and denote thier working contents.
+- `Payment.cs`：支払い計算画面（未提示）/ payment view
+- `Work.cs`：勤務データ構造の定義 / define working data
+- `Loader.cs`：テキストファイルの読み込みロジック / the logic the text file.
+- `common.cs`：金額計算用の補助関数（切り上げ処理含む） /  Auxiliary functions for calculating amounts
 
